@@ -97,19 +97,26 @@ export default function Footer() {
   const {
     useCurrentState,
     updateTodoValue,
+    pushNewPerson
   } = useVM(FooterViewModel, {});
   const {
     todo,
+    persons
   } = useCurrentState({
     todo: {
       title: 'test',
       done: true,
     },
+     persons: [
+      { name: 'mike', age: 10 },
+      { name: 'john', age: 20 },
+    ],
   });
-  console.log('updateImmerState1', todo);
+  console.log('updateImmerState1', todo, persons);
   return (
     <div style={{ border: '1px solid red' }}>
       <button onClick={updateTodoValue}>click updateTodoValue</button>
+      <button onClick={pushNewPerson}>click pushNewPerson</button>
     </div>
   );
 }
@@ -127,6 +134,11 @@ class FooterViewModel extends StoreViewModel<any> {
   updateTodoValue = () => {
     this.updateImmerState('todo', draft => {
       draft.done = !draft.done;
+    });
+  };
+  pushNewPerson = () => {
+    this.updateImmerState('persons', draft => {
+      draft.push({ name: 'alvin', age: 30 });
     });
   };
 }

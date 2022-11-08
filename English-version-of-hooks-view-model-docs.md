@@ -84,6 +84,8 @@ export { HeaderViewModel };
 
 Use [immer](https://immerjs.github.io/immer/) to implement fine-grained update objects
 
+`updateImmerState('object key to update', (draft) => {})`
+
 >View
 
 ```tsx
@@ -124,7 +126,7 @@ import StoreViewModel from 'hooks-view-model';
 
 class FooterViewModel extends StoreViewModel<any> {
   updateTodoValue = () => {
-    this.updateImmerState('done', draft => {
+    this.updateImmerState('todo', draft => {
       draft.done = !draft.done;
     });
   };

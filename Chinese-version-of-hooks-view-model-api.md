@@ -49,6 +49,7 @@ class HeaderViewModel extends StoreViewModel<HeaderVMProps> {
 ```
 #### updateCurrentState
 
+相当于setState：
 - 更新当前view的state，view 和 viewModel 适用
 - 自动绑定当前viewModel的name作为key，无需传入key
 

@@ -10,100 +10,6 @@
 </p>
 
 
-`hooks-view-model` is a solution by decouple UI view and business logic for react hooks. Using `hooks-view-model` will bring the following conveniences:
-
-- 💼 Provide global and local state management without introducing state management solutions such as reducer or redux;
-- 🌲 Provide global cache and persistent data storage management;
-- 🎩 The introduction of this solution into business code will make the business code more organized, maintainable and testable, with clearer division of responsibilities, and avoid problems such as reduced component maintainability and chaotic data processing caused by the combination of spaghetti-style writing.
-- 🍰 Effectively avoid the problem of too much state in the component that needs to be managed, and simplify the writing of useState and setState in the form of objects.
-- 🍷 Compared with the native useState hooks, the data is clearer and easier to debug. You can enter `globalStore` in the console to view all state storage information
-- 👋 Can achieve global data update, cross-component data transfer, without `useReducer` or context
-- 🌲 Different stores are divided according to the key, and the view component will not respond to the state change of the unused store, which can cancel the performance overhead.
-- 🍳 ViewModel will provide basic life cycle functions without frequently introducing useEffect in hooks components for processing
-- 🍖 ViewModel will automatically trigger memory recycling according to the life cycle of react hooks, and memory management is more planned
-- 🥒 Since the function has already been extracted into the ViewModel, there is no need to use `useCallback` to deal with the component re-rendering problem caused by the change of function reference.
-
-
-Based on the implementation of `react hooks`, by splitting the react view and business logic, a real divide and conquer is achieved. View is only responsible for displaying views, ViewModel is responsible for state and data processing, and View obtains data through `useGlobalStore/useCurrentStore` and actively updates the view.
-
-<img src="https://media.perfma.net/guitar/image/WBLaY17t9r4rqA4NeKQnX.png" />
-
-
-Based on `hooks-view-model`, there is no need for useCallback, no need for useReducer, no need for technical solutions such as redux. `hooks-view-model` is a solution that integrates state management, variable storage management and persistent data management.
-### Quick Start
-
-1、install：
-```bash
-$ yarn add hooks-view-model
-```
-
-2、import
-
-```ts
-import StoreViewModel, { useVM } from 'hooks-view-model'
-```
-### Why develop this solution?
-
-Because the writing style of the functional hooks component is too loose, it is easy to write spaghetti-style code that is difficult to maintain over time. In order to standardize the writing style of the component style of different departments, all business logic is unified in the viewModel for processing.
-
-1. With this solution there is no need for hooks?
-  
-That is definitely not the case. Other public hooks can still be used, but the logic that is strongly related to the business and cannot be separated is recommended to be written in the ViewModel. The hooks can still be introduced in functional components, and the returned value can be passed to the useVM. ViewModel to handle
-
-### View and  ViewModel
-
-
-First: The AppView view component instantiates the AppViewModel through useVM, and obtains the instance methods of `AppViewModel` and `StoreViewModel`;
-
-Second: the AppView view component gets the global and current page state state through `useGlobalState` and `useCurrentState`, where:
-
-- `useGlobalState` responds to updates from `updateGlobalStateByKey`
-- `useCurrentState`  responds to updates from `updateCurrentState` 
-
->View：Get data and display data
-
-```tsx
-// AppView.tsx
-import { AppViewModel } from './AppViewModel'
-import { useVM } from 'hooks-view-model'
-import { GLOBAL_KEYS } from 'app/path/to/globalKeys'
-
-const AppView = () => {
-  const { changeAddress, useGlobalState } = useVM(AppViewModel, {
-    address: '0x000',
-  })
-  const { address } = useGlobalState(GLOBAL_KEYS.View)
-  return (
-    <div>
-      <button onClick={changeAddress}>click to change address</button>
-      <span>{address}</span>
-    </div>
-  )
-}
-
-```
-
->ViewModel：Manage data, manage state and data
-
-`updateGlobalStateByKey` and  `updateCurrentState` It is equivalent to the setState method that can be used in the class, but it is necessary to ensure that all methods in the class are arrow functions, otherwise an error will be reported
-
-```tsx
-// AppViewModel.ts
-import  StoreViewModel from 'hooks-view-model'
-import { GLOBAL_KEYS } from 'app/path/to/globalKeys'
-
-class AppViewModel extends StoreViewModel {
-  updateViewStore = <T>(value: T) => {
-    this.updateGlobalStateByKey(GLOBAL_KEYS.View, value);// 相当于setState
-  }
-  changeAddress = () => {
-    this.updateViewStore(this.props.address)
-  }
-}
-export { AppViewModel } 
-```
-
-
 ## API
 
 ### Common State Manage
@@ -172,6 +78,59 @@ class HeaderViewModel extends StoreViewModel<any> {
   };
 }
 export { HeaderViewModel };
+```
+
+#### updateImmerState
+
+Use [immer](https://immerjs.github.io/immer/) to implement fine-grained update objects
+
+>View
+
+```tsx
+import React, { useState, useContext } from 'react';
+import { useVM } from 'hooks-view-model';
+import { FooterViewModel } from './Footer.ViewModel';
+import { GLOBAL_KEYS } from '../GlobalStore';
+
+export default function Footer() {
+  const {
+    useCurrentState,
+    updateTodoValue,
+  } = useVM(FooterViewModel, {});
+  const {
+    todo,
+  } = useCurrentState({
+    todo: {
+      title: 'test',
+      done: true,
+    },
+  });
+  console.log('updateImmerState1', todo);
+  return (
+    <div style={{ border: '1px solid red' }}>
+      <button onClick={updateTodoValue}>click updateTodoValue</button>
+    </div>
+  );
+}
+
+
+```
+>ViewModel
+
+```ts
+//Footer.ViewModel.ts
+import { GLOBAL_KEYS } from '../GlobalStore';
+import StoreViewModel from 'hooks-view-model';
+
+class FooterViewModel extends StoreViewModel<any> {
+  updateTodoValue = () => {
+    this.updateImmerState('done', draft => {
+      draft.done = !draft.done;
+    });
+  };
+}
+export { FooterViewModel };
+
 ```
 
 #### getGlobalStateByKey(key)

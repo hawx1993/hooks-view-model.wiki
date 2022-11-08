@@ -83,6 +83,8 @@ export { HeaderViewModel };
 
 使用immer更新state，可实现细粒度更新：
 
+`updateImmerState('object key to update', (draft) => {})`
+
 >View
 
 ```tsx
@@ -123,7 +125,7 @@ import StoreViewModel from 'hooks-view-model';
 
 class FooterViewModel extends StoreViewModel<any> {
   updateTodoValue = () => {
-    this.updateImmerState('done', draft => {
+    this.updateImmerState('todo', draft => {
       draft.done = !draft.done;
     });
   };

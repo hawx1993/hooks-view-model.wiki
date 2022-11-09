@@ -145,6 +145,16 @@ class FooterViewModel extends StoreViewModel<any> {
 export { FooterViewModel };
 
 ```
+#### updateGlobalImmerState(globalKey, stateKey, fn)
+
+用法上同，区别是增加了`GLOBAL_KEY`
+```ts
+  updateGlobalTodoValue = () => {
+    this.updateGlobalImmerState('GLOBAL_TODO', 'global_todo', draft => {
+      draft.done = !draft.done;
+    });
+  };
+```
 
 #### getGlobalStateByKey(key)
 

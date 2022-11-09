@@ -377,11 +377,12 @@ export default function Footer() {
 
 组件挂载的时候，ViewModel 会自动执行该方法，无需在view中引入`useEffect`执行相关生命周期api。
 mounted相当于是viewModel的`componentDidMount`。
+
 mounted的好处就是api简洁，对于async函数的处理有天然的优势，可以对比一下`useEffect` hooks和mounted对于异步的处理：
 
 ```ts
 function App() {
-  useEffect(() => {           // `useEffect` 参数不能是 async function
+  useEffect(() => {
     (async () => {
       await Promise.all([fetchA(), fetchB()])
       await postC()
@@ -397,7 +398,7 @@ function App() {
 class App extends StoreViewModel {
   mounted = async () => {
     await Promise.all([fetchA(), fetchB()])
-      await postC()
+    await postC()
   }
 }
 ```

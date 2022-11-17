@@ -10,6 +10,11 @@
 
 ## API
 
+hooks-view-model是api友好的ui与业务逻辑解耦方案：
+
+![WechatIMG592](https://user-images.githubusercontent.com/5305263/202386990-f29a61c4-02e8-4d44-963d-1c21af8e2ced.png)
+
+
 ### 通用state状态存储
 
 - 所有update开头相关的API均为view和viewModel通用的api；

@@ -12,6 +12,11 @@
 
 ## API
 
+hooks-view-model is an api-friendly decoupling solution between ui and business logic:
+
+![WechatIMG592](https://user-images.githubusercontent.com/5305263/202386990-f29a61c4-02e8-4d44-963d-1c21af8e2ced.png)
+
+
 ### Common State Manage
 
 - All APIs related to the beginning of update are common APIs for view and viewModel;

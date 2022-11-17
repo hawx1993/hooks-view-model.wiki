@@ -483,7 +483,7 @@ class CounterViewModel extends StoreViewModel<any> {
     const removed = this.removeGlobalPersistStoreByKey('local_value');
     console.log('removed', removed);
   };
-  onReceivedProps = (props: any) => {
+  onPropsChanged = (props: any) => {
     console.log('当props 发生变化时自动触发', props);
   };
 

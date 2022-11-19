@@ -11,22 +11,19 @@
 
 hooks-view-model is a solution by decouple UI view and business logic for react hooks. Using hooks-view-model will bring the following conveniences:
 
-💼 Provide global and local state management without introducing state management solutions such as reducer or redux;
-🌲 Provide global cache and persistent data storage management;
-🎩 The introduction of this solution into business code will make the business code more organized, maintainable and testable, with clearer division of responsibilities, and avoid problems such as reduced component maintainability and chaotic data processing caused by the combination of spaghetti-style writing.
-🍰 Effectively avoid the problem of too much state in the component that needs to be managed, and simplify the writing of useState and setState in the form of objects.
-🍷 Compared with the native useState hooks, the data is clearer and easier to debug. You can enter globalStore in the console to view all state storage information
-👋 Can achieve global data update, cross-component data transfer, without useReducer or context
-🌲 Different stores are divided according to the key, and the view component will not respond to the state change of the unused store, which can cancel the performance overhead.
-🍳 ViewModel will provide basic life cycle functions without frequently introducing useEffect in hooks components for processing
-🍖 ViewModel will automatically trigger memory recycling according to the life cycle of react hooks, and memory management is more planned
-🥒 Since the function has already been extracted into the ViewModel, there is no need to use useCallback to deal with the component re-rendering problem caused by the change of function reference.
-Based on the implementation of react hooks, by splitting the react view and business logic, a real divide and conquer is achieved. View is only responsible for displaying views, ViewModel is responsible for state and data processing, and View obtains data through useGlobalStore/useCurrentStore and actively updates the view.
-
+* 💼 Provide global and local state management without introducing state management solutions such as reducer or redux;
+* 🌲 Provide global cache and persistent data storage management;
+* 🎩 The introduction of this solution into business code will make the business code more organized, maintainable and testable, with clearer division of responsibilities, and avoid problems such as reduced component maintainability and chaotic data processing caused by the combination of spaghetti-style writing.
+* 🍰 Effectively avoid the problem of too much state in the component that needs to be managed, and simplify the writing of useState and setState in the form of objects.
+* 🍷 Compared with the native useState hooks, the data is clearer and easier to debug. You can enter globalStore in the console to view all state storage information
+* 👋 Can achieve global data update, cross-component data transfer, without useReducer or context
+* 🌲 Different stores are divided according to the key, and the view component will not respond to the state change of the unused store, which can cancel the performance overhead.
+* 🍳 ViewModel will provide basic life cycle functions without frequently introducing useEffect in hooks components for processing
+* 🍖 ViewModel will automatically trigger memory recycling according to the life cycle of react hooks, and memory management is more planned
+* 🥒 Since the function has already been extracted into the ViewModel, there is no need to use useCallback to deal with the component re-rendering problem caused by the change of function reference.
 
 
 Based on hooks-view-model, there is no need for useCallback, no need for useReducer, no need for technical solutions such as redux. hooks-view-model is a solution that integrates state management, variable storage management and persistent data management.
-
 
 
 ## API

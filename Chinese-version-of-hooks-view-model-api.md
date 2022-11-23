@@ -88,7 +88,7 @@ export { HeaderViewModel };
 
 使用immer更新state，可实现细粒度更新：
 
-`updateImmerState('object key to update', (draft) => {})`
+`updateImmerState((draft) => {})`
 
 >View
 
@@ -137,26 +137,26 @@ import StoreViewModel from 'hooks-view-model';
 
 class FooterViewModel extends StoreViewModel<any> {
   updateTodoValue = () => {
-    this.updateImmerState('todo', draft => {
-      draft.done = !draft.done;
+    this.updateImmerState(draft => {
+      draft.todo.done = !draft.todo.done;
     });
   };
   pushNewPerson = () => {
-    this.updateImmerState('persons', draft => {
-      draft.push({ name: 'alvin', age: 30 });
+    this.updateImmerState(draft => {
+      draft.persons.push({ name: 'alvin', age: 30 });
     });
   };
 }
 export { FooterViewModel };
 
 ```
-#### updateGlobalImmerState(globalKey, stateKey, fn)
+#### updateGlobalImmerState(globalKey, (draft) => void)
 
 用法上同，区别是增加了`GLOBAL_KEY`
 ```ts
   updateGlobalTodoValue = () => {
-    this.updateGlobalImmerState(GLOBAL_KEYS.GLOBAL_TODO, 'global_todo', draft => {
-      draft.done = !draft.done;
+    this.updateGlobalImmerState(GLOBAL_KEYS.GLOBAL_TODO, draft => {
+      draft.global_todo.done = !draft.global_todo.done;
     });
   };
 ```
